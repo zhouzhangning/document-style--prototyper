@@ -130,12 +130,12 @@ module.exports = {
         <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
         <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
           <Sliders className="w-4 h-4 text-amber-400 font-bold" />
-          <span>离线运行与本地部署 (Download Project Source ZIP)</span>
+          <span>本地运行与模板资产导出 (Local Source & Style Assets)</span>
         </div>
         
         <p className="text-xs text-slate-350 leading-relaxed font-sans">
-          我已经由后台服务器自动为您打包了本平台的全部源代码和完整数据库规范。
-          无需去云端寻找繁琐的隐藏文件树浏览器，在下面点击按钮即可将 ZIP 顺畅下载到您的本地电脑中：
+          当前项目保留了本地部署包下载入口，便于把这套文档风格工作台迁移到其他电脑。
+          更重要的是，下方 CSS 与 Tailwind 配置可作为你自己的文档模板资产继续沉淀。
         </p>
 
         <div className="pt-1">
@@ -145,7 +145,7 @@ module.exports = {
             className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-bold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform active:scale-98"
           >
             <ExternalLink className="w-4 h-4 stroke-[3px]" />
-            <span className="tracking-wide">💾 立即下载本地部署代码包 (.zip)</span>
+            <span className="tracking-wide">下载本地部署代码包 (.zip)</span>
           </a>
         </div>
 

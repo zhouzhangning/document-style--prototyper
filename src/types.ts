@@ -38,6 +38,24 @@ export interface SpecimenTemplate {
 
 export const STYLE_PRESETS: DocumentStyle[] = [
   {
+    themeName: "Industrial Vision Proposal (工业视觉方案书)",
+    primaryColor: "#12323B",
+    secondaryColor: "#2563EB",
+    accentColor: "#F97316",
+    backgroundColor: "#FFFFFF",
+    textColor: "#1F2937",
+    fontSans: "Inter",
+    fontSerif: "Georgia",
+    headingFontPreference: "sans",
+    bodyFontPreference: "sans",
+    paddingDensity: "standard",
+    headerStyle: "line",
+    footerStyle: "with-date",
+    dividerStyle: "thin-gray",
+    accentBarPosition: "bottom-header",
+    editorialFocus: "适合工业视觉检测、光学筛选和标机方案书。深青灰主色保证工程可信度，蓝色用于技术层级，橙色强调风险、交付节点和关键参数。"
+  },
+  {
     themeName: "Classic Executive (金融与战略报告)",
     primaryColor: "#0F172A", // Deep slate navy
     secondaryColor: "#1E3A8A", // Deep blue
@@ -112,6 +130,62 @@ export const STYLE_PRESETS: DocumentStyle[] = [
 ];
 
 export const MOCK_DOCUMENTS: SpecimenTemplate[] = [
+  {
+    id: "industrial-vision-proposal",
+    title: "玻璃盘多工位 AI 视觉检测标机技术方案书",
+    category: "Strategic Proposal",
+    markdownContent: `# 玻璃盘多工位 AI 视觉检测标机技术方案书
+> **项目类型**: 标准化视觉检测设备方案
+> **适用对象**: 小件产品外观、尺寸、字符及轮廓缺陷检测
+> **方案版本**: V1.0 技术交流版
+
+---
+
+## 1. 项目目标
+本方案面向客户现有小件产品自动化检测需求，采用 **矩形箱体 + 透明玻璃转盘 + 多工位视觉检测** 的设备结构，将上料、定位、正面检测、侧面检测、背光轮廓检测、复检与剔除动作拆分到不同角度工位。
+
+系统目标不是单纯替代人工观察，而是建立一套可复用、可扩展、可验收的标准化视觉平台，使后续产品换型时能够通过工位配置、相机数量、光源类型和算法规则进行快速调整。
+
+---
+
+## 2. 设备方案构成
+### 机械与输送
+* **玻璃转盘**: 用于承载产品并提供下方背光检测窗口。
+* **矩形箱体**: 用于确认相机、光源、支架、电控和维护空间是否充足。
+* **多工位布局**: 每个工位独立定义检测任务，便于后期扩展侧面相机或复检机构。
+
+### 视觉检测
+* **正面检测工位**: 识别表面划伤、脏污、颜色差异、字符异常。
+* **侧面/边缘检测工位**: 识别边缘破损、毛刺、缺口及外形异常。
+* **背光轮廓检测工位**: 检测尺寸、孔位、轮廓边界及装配偏差。
+* **复检工位**: 对前序疑似缺陷进行二次确认，降低误剔率。
+
+> [!NOTE]
+> **上料工位约束**: 上料区域原则上不布置相机。方案图中应明确标注上料工位，避免后续机械、电气和客户评审时误把该区域作为可用视觉空间。
+
+---
+
+## 3. 推荐工位配置
+| 工位 | 功能定位 | 相机建议 | 光源建议 | 关键风险 |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | 上料定位 | 0 | none | 不摆相机，预留上料空间 |
+| 2 | 正面检测 | 1 | 同轴光/环形光 | 高反光表面可能需要偏振 |
+| 3 | 侧面检测 | 2 | 条形光 | 支架空间和景深需提前确认 |
+| 4 | 背光轮廓 | 1 | 背光源 | 玻璃盘厚度会影响成像边界 |
+| 5 | 复检确认 | 1 | 低角度光 | 需要和算法阈值联动 |
+| 6 | 剔除/下料 | 0-1 | 按机构确定 | 气吹或拨料机构节拍要验证 |
+
+---
+
+## 4. 验收指标
+1. **检出率**: 关键缺陷样本检出率达到双方确认标准。
+2. **误剔率**: 在稳定来料条件下控制在约定范围内。
+3. **节拍**: 满足客户产线目标产能，并保留 10%-20% 调试余量。
+4. **换型能力**: 支持通过参数配置切换产品规格、检测区域和缺陷规则。
+
+## 5. 后续推进
+建议先完成样品测试与缺陷边界定义，再冻结相机、镜头、光源和工位布局。方案图应作为机械评审和客户沟通的第一版共识材料。`
+  },
   {
     id: "standard-report",
     title: "2026年企业数字化转型与人工智能研发框架战略白皮书",

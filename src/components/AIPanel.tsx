@@ -34,7 +34,7 @@ export const AIPanel: React.FC<AIPanelProps> = ({
 
   // Content Generation state
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
-  const [topicPrompt, setTopicPrompt] = useState<string>("2026年度智能城市边缘物联网部署标准与算力隔离策略白皮书");
+  const [topicPrompt, setTopicPrompt] = useState<string>("玻璃盘多工位 AI 视觉检测标机技术方案书");
   const [docType, setDocType] = useState<DocumentType>("Strategic Proposal");
   const [genError, setGenError] = useState<string | null>(null);
 
@@ -119,7 +119,7 @@ export const AIPanel: React.FC<AIPanelProps> = ({
     }
   };
 
-  // Run Gemini Content AI engine to formulate specimens
+  // Run the configured text model to formulate specimens
   const triggerContentGeneration = async () => {
     setIsGenerating(true);
     setGenError(null);
@@ -143,7 +143,7 @@ export const AIPanel: React.FC<AIPanelProps> = ({
       }
     } catch (e: any) {
       console.error(e);
-      setGenError(e.message || "AI 生成模拟内容超时，请检查您的 SECRET 网络连接。");
+      setGenError(e.message || "AI 生成模拟内容超时，请检查 API Key、模型名称或网络连接。");
     } finally {
       setIsGenerating(false);
     }
@@ -156,12 +156,12 @@ export const AIPanel: React.FC<AIPanelProps> = ({
       <div className="bg-slate-950/40 p-5 border border-slate-800 rounded-xl space-y-4">
         <div className="flex items-center gap-2 text-slate-100 font-bold text-xs uppercase tracking-wider">
           <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
-          <span>AI 真迹复刻实验室 (Layout Reverse Lab)</span>
+          <span>AI 文档风格拆解实验室 (Layout Reverse Lab)</span>
         </div>
         
         <p className="text-xs text-slate-400 leading-relaxed font-serif">
-          上传您 local PC 电脑中那三份 PDF 的排版截图，或者直接在下方描述设计。
-          AI 会为您反分析出 hex 调色盘、字体大小、甚至页眉线和边距规则！
+          上传优秀 PDF、方案书或报告的排版截图，或者直接在下方描述设计。
+          AI 会拆解 hex 调色盘、字体偏好、页眉页脚、分割线和版心留白规则。
         </p>
 
         {/* Drag & drop upload target */}
@@ -290,7 +290,7 @@ export const AIPanel: React.FC<AIPanelProps> = ({
             onChange={(e) => setDocType(e.target.value as DocumentType)}
             className="w-full text-xs bg-slate-900 text-slate-200 border border-slate-800 rounded-lg p-2.5 focus:border-teal-400 focus:outline-none"
           >
-            <option value="Strategic Proposal">📈 招投标商业提案 (Strategic Proposal)</option>
+            <option value="Strategic Proposal">📈 工业设备/招投标方案 (Strategic Proposal)</option>
             <option value="Analytical Report">📊 年度宏观分析白皮书 (Analytical Report)</option>
             <option value="Product Manual">⚙️ 工业级技术部署手册 (Product Manual)</option>
             <option value="Executive Brief">📝 董事会议决议草案 (Executive Brief)</option>

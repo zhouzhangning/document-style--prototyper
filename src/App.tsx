@@ -32,7 +32,7 @@ export default function App() {
   // Left panel active option tab
   const [activeControlTab, setActiveControlTab] = useState<"presets" | "custom" | "ai" | "export">("presets");
 
-  // Handle styles reverse-engineered by server-side Gemini scanner
+  // Handle styles reverse-engineered by the configured vision model
   const handleStyleExtracted = (extractedStyle: DocumentStyle) => {
     setActiveStyle(extractedStyle);
     setActiveControlTab("custom"); // Switch to fine-tuner so they can adjust the colors
@@ -77,7 +77,7 @@ export default function App() {
               </span>
             </div>
             <p className="text-xs text-slate-400">
-              企业级文档排版设计分析、风格完美复刻与 A4 PDF 打印工作坊
+              优秀文档模板拆解、工业方案书风格沉淀与 A4 PDF 预览工作台
             </p>
           </div>
         </div>
@@ -95,10 +95,10 @@ export default function App() {
             href="/api/download-zip"
             download="document_style_prototyper_source.zip"
             className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold px-4 py-2 rounded-full transition-all shadow-md hover:shadow-lg transform active:scale-95 duration-150 shrink-0"
-            title="点击一键打包下载全部项目源代码"
+            title="下载当前项目源代码包"
           >
             <FolderLock className="w-4 h-4 text-slate-950 stroke-[2.5px]" />
-            <span>💾 立即下载本地部署包 (ZIP)</span>
+            <span>下载本地部署包</span>
           </a>
         </div>
       </header>
@@ -145,7 +145,7 @@ export default function App() {
               title="上传PDF设计图智能复刻"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>真迹复刻</span>
+              <span>风格拆解</span>
             </button>
 
             <button
@@ -172,9 +172,9 @@ export default function App() {
                   <span>如何完美复刻您的三份本地 PDF 风格？</span>
                 </h4>
                 <p className="text-[11px] text-slate-400 leading-relaxed font-serif">
-                  您在电脑 <code className="text-slate-350 bg-slate-900 px-1 py-0.5 rounded border border-slate-800">C:\Users\HUAWEI\Desktop\工作管理...</code> 里的三份 PDF，只需使用截图软件（钉钉或微信截图）截取该 PDF 中最显要的：
-                  <strong className="text-amber-300">首封面页</strong>、或<strong className="text-amber-300">带表格的主要内容页</strong>，保存为图片，然后点击顶部的 <strong className="text-slate-200">「真迹复刻」</strong> 拖入上传。
-                  Gemini 会秒级反解色彩构成并导入系统！
+                  把优秀方案书、白皮书或客户汇报中的
+                  <strong className="text-amber-300">封面页</strong>、<strong className="text-amber-300">正文页</strong>、<strong className="text-amber-300">表格页</strong> 截图保存为图片，然后点击顶部的 <strong className="text-slate-200">「风格拆解」</strong> 上传。
+                  配置好的视觉模型会提取配色、字体、页眉页脚、留白和分割线规则，沉淀为你自己的模板资产。
                 </p>
               </div>
             )}
@@ -192,6 +192,13 @@ export default function App() {
                     一键载入不同业务场景（如科技标准、招投标、行政计划）的富文本排版。
                   </p>
                   <div className="grid grid-cols-2 gap-2">
+                    <button
+                      onClick={() => loadMockDocumentTemplate("industrial-vision-proposal")}
+                      className="px-3 py-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-lg text-[11px] text-left space-y-1 transition-all"
+                    >
+                      <strong className="text-slate-200 block truncate">玻璃盘视觉标机方案书</strong>
+                      <span className="text-[9px] text-slate-500 font-mono block">Industrial Proposal</span>
+                    </button>
                     <button
                       onClick={() => loadMockDocumentTemplate("standard-report")}
                       className="px-3 py-2.5 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-lg text-[11px] text-left space-y-1 transition-all"
