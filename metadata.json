@@ -1,0 +1,6 @@
+{
+  "name": "Document Style Prototyper",
+  "description": "Enterprise-grade document style guide developer, layout replica laboratory, and aesthetic design inspiration workshop with server-side AI style reverse-engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
